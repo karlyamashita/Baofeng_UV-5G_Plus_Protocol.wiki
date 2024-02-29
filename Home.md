@@ -43,26 +43,26 @@ The 2nd byte, **0x0C**, indicates the type of algorithm the Channel packet is fo
 So Baofeng is using the standard ASCII table values from 0x20-07F. For demonstration I am grouping them in 4 lines so they fit on the web page.\
 ![image](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/338d50c8-f96f-4f82-afdf-04d0b9863d06)\
 What is interesting is that Baofeng is grouping the ASCII characters in groups of 4. \
-`
-Algorithm documentation in progress. This one is a lot of explaining, *sigh*...
-`
+
+### ***** Algorithm documentation in progress. This one is a lot of explaining, *sigh* *****
+
 
 ### The Channel Packet
-So this is the packet for the channels. Each packet consist of 2 channels. But the hex values are scrambled based off the 2nd key byte. \
+So this is the packet for writing the channels to the HT. Each packet consist of 2 channels. \
 `57 00 00 40 0A 2D 25 14 0A 2D 25 14 00 00 00 00 00 00 00 37 FF FF FF FF 6A 7E 32 61 6E 7A 36 65 62 76 30 63 0A C8 25 14 0A C8 25 14 00 00 00 00 00 00 00 37 FF FF FF FF 6A 7E 32 61 6E 7A 36 65 62 76 30 63`\
-The **0x57** looks to a command for **Write**. The next 2 bytes is the address to write the rest of the packet to. The **0x40** indicates how many bytes to write, in this case is 64 bytes. So 0x0A at index 4 is the start of the 64 byte packet. 
+The **0x57** looks to be a command for **Writing** to memory. The next 2 bytes is the address to write the rest of the packet to. The **0x40** indicates how many bytes to write, in this case is 64 bytes. So 0x0A at index 4 is the start of the 64 byte packet. 
 
-Remember when I mentioned that every 4 bytes the hex value is the actual value? Where the 4th value is index depends on the 2nd key byte. We'll reference this 4th byte as **TRUE_BYTE**. So for this packet, the **TRUE_BYTE** starts with the hex number 0x25 at index 6. The next **TRUE_BYTE** is also 0x25 at index 10. Then 0x00, 0x00, 0xFF, 0x32 and so on.  
+So for `0A 2D 25 14` that is the Rx Frequency. The next 4 bytes is the Tx Frequency. They both match because the Rx and Tx frequency is the same for GMRS Channel 1.
 
-So for testing I called Channel 1 "012345678901" which is maximum of 12 characters. In the packet above you can see 
+Remember when I mentioned that every 4 bytes the hex value is the actual value? Where the 4th value is index depends on the 2nd key byte. We'll reference this 4th byte as **TRUE_BYTE**. So for this packet, the **TRUE_BYTE** starts with the hex number 0x25 at index 6. The next **TRUE_BYTE** is also 0x25 at index 10. Then 0x00, 0x00, 0xFF, 0x32 and so on. The **TRUE_BYTE** 0x25 when converted to BCD value "25", is the last part of Channel 1 GMRS frequency of 462.5625 MHz.
+
+So for testing I named Channel 1 as "012345678901". The HT can only show a maximum of 12 characters. In the packet above you can see 
 `6A 7E 32 61 6E 7A 36 65 62 76 30 63`\
-which is the scrambled hex values of the string name. So 0x6A is "0", 0x73 is "1" and 0x32 is the **TRUE_BYTE** which is "2". You can see 4 more bytes down the value is 0x36, which is the **TRUE_BYTE** of "6". Starting to see the pattern of the **TRUE_BYTE**?
+which is the scrambled hex values of the channel name. So 0x6A is "0", 0x73 is "1" and 0x32 is the **TRUE_BYTE** which is "2". You can see 4 more bytes down the value is 0x36, which is the **TRUE_BYTE** of "6". Starting to see the pattern of the **TRUE_BYTE**?
 
-The four "0xFF" in front of this string is probably reserved text for maybe a screen that can show up to 16 characters? That is just an assumption. But for now we only get 12 characters max to show on the screen. 
+The four "0xFF" in front of this string is probably reserved memory to show up to 16 characters for maybe a screen that can show more characters? That is just an assumption. But for now we only get 12 characters max to show on the HT screen. 
 
-Ok so you're asking yourself that we know that the first "1" is 0x7E, but the 2nd "1" at the end of the string is 0x63. Shouldn't they match? HaHaHa! That's where the algorithm gets weird. So not only is there a **TRUE_BYTE** for every 4th byte, there is also what I'll call a **1st_BYTE**, **2nd_BYTE** and **3rd_BYTE** algorithm.
-
-
+Ok so you're asking yourself, we know that the first "1" is 0x7E, but the 2nd "1" at the end of the string is 0x63. Shouldn't they match? HaHaHa! That's where the algorithm gets weird. So not only is there a **TRUE_BYTE** for every 4th byte, there is also what I'll call a **1st_BYTE**, **2nd_BYTE** and **3rd_BYTE** algorithm.\
 
 
 

@@ -33,11 +33,17 @@ Now, the low nibble is an index pointer that indicates where the 2nd key byte is
 4 = 9th byte\
 In this case, **0x13** indicates that the 2nd key byte is 7 bytes over from it, or at index 11 of the packet. 
 
-### The second key byte, the algorithm!
+### The second key byte
 The 2nd byte, **0x0C**, indicates the type of algorithm the Channel packet is formed/scrambled with. The **0x0C** also indicates where every 4th byte in the **Name** of the string that will actually be a non-scramble character. Or basically the actual ASCII value. More about that in the **Channel Packet**  section.
 
 **Note: **If this 2nd key byte is the same byte value no matter what position it is at, the ASCII string uses the same algorithm. Cool huh? We're on our way cracking this algorithm protocol! Wait until you see the algorithm, you're going to be like, WTF!?
 
+
+### The Algorithm
+So Baofeng is using the standard ASCII table values from 0x32-07F. But the hex values are scrambled based off the 2nd key byte. \
+`
+Algorithm documentation in progress. This one is a lot of explaining, *sigh*...
+`
 
 ### The Channel Packet
 So this is the packet for the channels. Each packet consist of 2 channels.\

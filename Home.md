@@ -23,7 +23,7 @@ The HT will respond with\
 This is the most important packet that is sent by the software. This is one of the data captures shown below. All the other bytes looks to be a don't care so they can be 0x00 without affecting the scrambled packet any further.\
 `53 45 4E 44 13 00 00 00 00 00 00 0C 00 00 00 00 00 00 00 00 00 00 00 00 00`
 
-### The first key byte, the 2nd key byte index pointer
+### The first key byte
 The first 4 bytes in ASCII is **SEND**. The next byte, at index 4, is the 1st key byte. The high nibble is always a 1 or a 2, never anything else. This nibble doesn't seem to do anything for the algorithm no matter if it's a 1 or a 2.\
 Now, the low nibble is an index pointer that indicates where the 2nd key byte is going to be in the packet. \
 0 = next byte\

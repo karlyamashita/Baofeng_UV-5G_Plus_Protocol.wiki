@@ -42,7 +42,7 @@ The 2nd byte, **0x0C**, indicates the type of algorithm the Channel packet is fo
 ### The Algorithm
 So Baofeng is using the standard ASCII table values from 0x20-07F. For demonstration I am grouping them in 4 lines so they fit on the web page.\
 ![image](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/338d50c8-f96f-4f82-afdf-04d0b9863d06)\
-What is interesting is that Baofeng is grouping the ASCII characters in groups of 4. 
+What is interesting is that Baofeng is grouping the ASCII characters in groups of 4. \
 `
 Algorithm documentation in progress. This one is a lot of explaining, *sigh*...
 `

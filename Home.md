@@ -56,7 +56,7 @@ So for `0A 2D 25 14` that is the Rx Frequency. The next 4 bytes is the Tx Freque
 
 Remember when I mentioned that every 4 bytes the hex value is the actual value? Where the 4th value is index depends on the 2nd key byte. We'll reference this 4th byte as **TRUE_BYTE**. So for this packet, the **TRUE_BYTE** starts with the hex number 0x25 at index 6. The next **TRUE_BYTE** is also 0x25 at index 10. Then 0x00, 0x00, 0xFF, 0x32 and so on. The **TRUE_BYTE** 0x25 when converted to BCD value "25", is the last part of Channel 1 GMRS frequency of 462.5625 MHz.
 
-So for testing I named Channel 1 as "012345678901". The HT can only show a maximum of 12 characters. In the packet above you can see 
+So for testing I named Channel 1 and 2 as "012345678901". The HT can only show a maximum of 12 characters. In the packet above you can see 
 `6A 7E 32 61 6E 7A 36 65 62 76 30 63`\
 which is the scrambled hex values of the channel name. So 0x6A is "0", 0x73 is "1" and 0x32 is the **TRUE_BYTE** which is "2". You can see 4 more bytes down the value is 0x36, which is the **TRUE_BYTE** of "6". Starting to see the pattern of the **TRUE_BYTE**?
 

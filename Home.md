@@ -24,14 +24,19 @@ This is the most important packet that is sent by the software. This is one of t
 `53 45 4E 44 13 00 00 00 00 00 00 0C 00 00 00 00 00 00 00 00 00 00 00 00 00`
 
 ### The first key byte
-The first 4 bytes in ASCII is **SEND**. The next byte, at index 4, is the 1st key byte. The high nibble is always a 1 or a 2, never anything else. I am still debugging to see what this nibble does but swapping the 1 or 2 does change the algorithm.\
+The first 4 bytes in ASCII is **SEND**. The next byte, at index 4, is the 1st key byte. 
+
+In this 1st key byte, the high nibble is always a 1 or a 2, never anything else. It is an indicator for the low nibble.\
+1 = +0\
+2 = +1\
+
 Now, the low nibble is an index pointer that indicates where the 2nd key byte is going to be in the packet. \
 0 = next byte\
 1 = 3rd byte\
 2 = 5th byte\
 3 = 7th byte\
 4 = 9th byte\
-In this case, **0x13** indicates that the 2nd key byte is 7 bytes over from it, or at index 11 of the packet. 
+In this case, **0x13** indicates that the 2nd key byte is 7 bytes over from it, plus adding the indicator of the high nibble. So the high nibble is a +0 so it doesn't increment so the 2nd key byte is still 7 bytes over. If the high nibble is a 2 then the 2nd key byte would be 7+1 = 8 bytes from the 1st key byte. 
 
 ### The second key byte
 The 2nd byte, **0x0C**, indicates the type of algorithm the Channel packet is formed/scrambled with. The **0x0C** also indicates where every 4th byte in the **Name** of the string that will actually be a non-scramble character. Or basically the actual ASCII value. More about that in the **Channel Packet**  section.

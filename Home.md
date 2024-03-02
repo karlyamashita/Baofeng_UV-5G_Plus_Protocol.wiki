@@ -52,7 +52,7 @@ What is interesting is that Baofeng is grouping the ASCII characters in groups o
 
 Currently the **2nd key byte** highest value is 0x13, which is 20 in decimal. So there are a possible of 20 different algorithm. 
 
-
+![Under Construction2](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/f36eda3e-af06-4393-abe7-9f18d700665f)
 
 
 ### The Channel Packet

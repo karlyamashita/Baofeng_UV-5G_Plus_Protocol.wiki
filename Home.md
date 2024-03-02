@@ -12,12 +12,13 @@ So one of the first things I've noticed when starting a read/write is the softwa
 `50 52 4F 47 52 41 4D 42 46 47 4D 52 53 30 35 55`\
 In which the HT will go into programming mode indicated by a image of Computer/Keyboard.
 
-The packet, which looking at it in ASCII is\
+The packet, when looking at it in ASCII is\
 `PROGRAMBFGMRS05U`
 
 The HT will respond with\
 `06`
 
+A couple more commands exchanging and the HT will return a string indicating what part number it is. This is probably for the software to verify what kind of information it will expect from the HT when reading the Channels and Settings.
 
 ### The SEND Key packet
 This is the most important packet that is sent by the software. This is one of the data captures shown below. All the other bytes looks to be a don't care so they can be 0x00 without affecting the scrambled packet any further.\
@@ -26,17 +27,17 @@ This is the most important packet that is sent by the software. This is one of t
 ### The first key byte
 The first 4 bytes in ASCII is **SEND**. The next byte, at index 4, is the 1st key byte. 
 
-In this 1st key byte, the high nibble is always a 1 or a 2, never anything else. It is an indicator for the low nibble.\
+In this **1st key byte**, the high nibble is always a 1 or a 2, never anything else. It is an argument for adding a value to the low nibble index pointer.\
 1 = +0\
-2 = +1\
+2 = +1
 
-Now, the low nibble is an index pointer that indicates where the 2nd key byte is going to be in the packet. \
+Now, the low nibble is an index pointer that indicates where the **2nd key byte** is going to be in the packet. \
 0 = next byte\
 1 = 3rd byte\
 2 = 5th byte\
 3 = 7th byte\
 4 = 9th byte\
-In this case, **0x13** indicates that the 2nd key byte is 7 bytes over from it, plus adding the indicator of the high nibble. So the high nibble is a +0 so it doesn't increment so the 2nd key byte is still 7 bytes over. If the high nibble is a 2 then the 2nd key byte would be 7+1 = 8 bytes from the 1st key byte. 
+In this case, **0x13** indicates that the 2nd key byte is 7 bytes over from it, plus adding the argument value of the high nibble. So the high nibble is a +0 so it doesn't increment so the 2nd key byte is still 7 bytes over. If the high nibble is a 2 then the 2nd key byte would be 7+1 = 8 bytes from the **1st key byte**. 
 
 ### The second key byte
 The 2nd byte, **0x0C**, indicates the type of algorithm the Channel packet is formed/scrambled with. The **0x0C** also indicates where every 4th byte in the **Name** of the string that will actually be a non-scramble character. Or basically the actual ASCII value. More about that in the **Channel Packet**  section.
@@ -47,19 +48,23 @@ The 2nd byte, **0x0C**, indicates the type of algorithm the Channel packet is fo
 ### The Algorithm
 So Baofeng is using the standard ASCII table values from 0x20-07F. For demonstration I am grouping them in 4 lines so they fit on the web page.\
 ![image](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/338d50c8-f96f-4f82-afdf-04d0b9863d06)\
-What is interesting is that Baofeng is grouping the ASCII characters in groups of 4. \
+What is interesting is that Baofeng is grouping the ASCII characters in groups of 4. More on that later.
+
+Currently the 2nd key byte highest value is 0x13, which is 20 in decimal. So there are a possible of 20 different algorithm. 
 
 ### ***** Algorithm documentation in progress. This one is a lot of explaining, *sigh* *****
 
 
 ### The Channel Packet
-So this is the packet for writing the channels to the HT. Each packet consist of 2 channels. \
+So this is the packet for writing the channels to the HT. Each packet consist of 2 channels. It is the exact same data when reading from the HT.\
 `57 00 00 40 0A 2D 25 14 0A 2D 25 14 00 00 00 00 00 00 00 37 FF FF FF FF 6A 7E 32 61 6E 7A 36 65 62 76 30 63 0A C8 25 14 0A C8 25 14 00 00 00 00 00 00 00 37 FF FF FF FF 6A 7E 32 61 6E 7A 36 65 62 76 30 63`\
-The **0x57** looks to be a command for **Writing** to memory. The next 2 bytes is the address to write the rest of the packet to. The **0x40** indicates how many bytes to write, in this case is 64 bytes. So 0x0A at index 4 is the start of the 64 byte packet. 
+The **0x57** looks to be a command for **Writing** to memory. The next 2 bytes, **0x00 0x00**, is the address to write the rest of the packet to. This value will change depending which channel you're writing to.
+
+The **0x40** indicates how many bytes to write, in this case hex 0x40 is 64 bytes in decimal. So byte **0x0A** at index 4 is the start of the 64 byte packet. The 1st 32 bytes of the 64 bytes is one channel of information, and the last 32 bytes is the next channel information.
 
 So for `0A 2D 25 14` that is the Rx Frequency. The next 4 bytes is the Tx Frequency. They both match because the Rx and Tx frequency is the same for GMRS Channel 1.
 
-Remember when I mentioned that every 4 bytes the hex value is the actual value? Where the 4th value is index depends on the 2nd key byte. We'll reference this 4th byte as **TRUE_BYTE**. So for this packet, the **TRUE_BYTE** starts with the hex number 0x25 at index 6. The next **TRUE_BYTE** is also 0x25 at index 10. Then 0x00, 0x00, 0xFF, 0x32 and so on. The **TRUE_BYTE** 0x25 when converted to BCD value "25", is the last part of Channel 1 GMRS frequency of 462.5625 MHz.
+Remember when I mentioned that every 4 bytes the hex value is the actual value? Where the 4th value is index depends on the **2nd key byte**. We'll reference this 4th byte as **TRUE_BYTE**. So for this packet, the **TRUE_BYTE** starts with the hex number 0x25 at index 6. The next **TRUE_BYTE** is also 0x25 at index 10. Then 0x00, 0x00, 0xFF, 0x32 and so on. The **TRUE_BYTE** 0x25 when converted to BCD value "25", is the last part of Channel 1 GMRS frequency of 462.5625 MHz.
 
 So for testing I named Channel 1 and 2 as "012345678901". The HT can only show a maximum of 12 characters. In the packet above you can see 
 `6A 7E 32 61 6E 7A 36 65 62 76 30 63`\

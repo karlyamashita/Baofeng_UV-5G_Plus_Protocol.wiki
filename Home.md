@@ -50,7 +50,7 @@ So Baofeng is using the standard ASCII table values from 0x20-07F. For demonstra
 ![image](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/338d50c8-f96f-4f82-afdf-04d0b9863d06)\
 What is interesting is that Baofeng is grouping the ASCII characters in groups of 4. More on that later.
 
-Currently the **2nd key byte** highest value is 0x13, which is 20 in decimal. So there are a possible of 20 different algorithm. 
+Currently the **2nd key byte** highest value is 0x13, which is 20 in decimal. So there are 20 possible algorithm patterns. Each algorithm has 3 sub algorithm patterns, so there are a total of 60 patterns.
 
 ![Under Construction2](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/f36eda3e-af06-4393-abe7-9f18d700665f)
 

@@ -1,4 +1,4 @@
-Welcome to the Baofeng_UV-5G_Plus_Protocol wiki!
+Welcome to the Baofeng UV-5G Plus Protocol wiki!
 
 ### So the software that Baofeng provides has one major limitation. 
 * In **GM5R CPS** you can't move channels around easily. You have to cut/copy, paste and delete. You can't insert a frequency so moving a block of frequencies is a PITA.

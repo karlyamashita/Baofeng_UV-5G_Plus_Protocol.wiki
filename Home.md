@@ -8,13 +8,16 @@ Welcome to the Baofeng UV-5G Plus Protocol wiki!
 * When it finishes writing, it pops up a dialog as well when finished. When you close it, there is still the write dialog that you have to close.
 
 ## So I'm on a mission to crack the programming protocol!
-To start off, I modified a programming cable by soldering two wires to the Rx and Tx pins of the FTDI chip.
+To start off, I modified a [Baofeng Programming Cable](https://amzn.to/49JC5MN) by soldering two wires to the Rx and Tx pins of the FTDI chip.
 
 ![20240309_DSC04140_FTDI programmer](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/258f700c-ce6c-45bd-9f61-1801aca3b456)\
-I am using two USB to TTL adapters. I've never had luck with the cheap USB adapters so opted to purchase two adapters that use the FTDI chips. They cost more but are well worth it.
+I am using two [USB to TTL Adapters SH-U09C2](https://amzn.to/3v7ZQ2b). I've never had luck with the cheap USB adapters so opted to purchase these two adapters that use the FTDI FT232RL IC's. They cost more but are well worth it.
 ![20240309_DSC04142_FTDI programmer](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/5bc4ee91-e0fc-47d4-8d57-58b5a0a02976)
-I am using a couple of USB hubs. One hub is under the monitor risers and have the USB to TTL adapters plugged in. Because they wide, they don't fit into the plus adjacent to each other so had to skip an input. Then the FTDI adapter is plugged into another USB hub just below them. So each of the wires connect to the RX inputs of each adapter. I then set up Docklight for dual monitor mode.
+I am using a couple of USB hubs. One hub [an Anker 4 port hub](https://amzn.to/3wHBM6C) is mounted under the monitor risers and have the two USB to TTL adapters plugged in. Because they are wide adapters, they don't fit into the inputs adjacent to each other so had to skip an input. Then the FTDI adapter is plugged into another [SSK USB Hub](https://amzn.to/3TscVNg) just below them. So each of the wires connect to the RX inputs of each adapter. Yeah, one day I'll have to purchase another USB hub that I can plug these 3 adapters into. 
 ![20240309_DSC04145_FTDI programmer](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/092604d6-9b36-42a3-97a5-1f4f9c4e4c21)
+
+I then set up [Docklight Serial program](https://docklight.de/) for dual monitor mode. If you can afford it, you should get the scripting version. Being able to write scripts in Visual Basic format makes automation simple.
+
 
 ## Monitoring data communication
 I am using the [UV-5G Plus](https://www.baofengradio.com/pages/download) software. \

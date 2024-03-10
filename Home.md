@@ -1,7 +1,7 @@
 Welcome to the Baofeng UV-5G Plus Protocol wiki!
 
 ### So the software that Baofeng provides has one major limitation. 
-* In **GM5R CPS** you can't move channels around easily. You have to cut/copy, paste and delete. You can't insert a frequency so moving a block of frequencies is a PITA.
+* In the **GM5R CPS** software you can't move channels around easily. You have to cut/copy, paste and delete. You can't insert a frequency so moving a block of frequencies is a PITA.
 ### Then there are these annoying bugs
 * When you Cancel in the middle of reading or writing, the program crashes and closes.
 * When it finishes reading, it pops up a dialog that it has finished. You only need a dialog if there is an error.

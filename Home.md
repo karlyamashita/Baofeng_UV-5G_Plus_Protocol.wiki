@@ -8,9 +8,19 @@ Welcome to the Baofeng UV-5G Plus Protocol wiki!
 * When it finishes writing, it pops up a dialog as well when finished. When you close it, there is still the write dialog that you have to close.
 
 ## So I'm on a mission to crack the programming protocol!
+To start off, I modified a programming cable by soldering two wires to the Rx and Tx pins of the FTDI chip.
+
+![20240309_DSC04140_FTDI programmer](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/258f700c-ce6c-45bd-9f61-1801aca3b456)\
+I am using two USB to TTL adapters. I've never had luck with the cheap USB adapters so opted to purchase two adapters that use the FTDI chips. They cost more but are well worth it.
+![20240309_DSC04142_FTDI programmer](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/5bc4ee91-e0fc-47d4-8d57-58b5a0a02976)
+I am using a couple of USB hubs. One hub is under the monitor risers and have the USB to TTL adapters plugged in. Because they wide, they don't fit into the plus adjacent to each other so had to skip an input. Then the FTDI adapter is plugged into another USB hub just below them. So each of the wires connect to the RX inputs of each adapter. I then set up Docklight for dual monitor mode.
+![20240309_DSC04145_FTDI programmer](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/092604d6-9b36-42a3-97a5-1f4f9c4e4c21)
+
+## Monitoring data communication
+I am using the [UV-5G Plus](https://www.baofengradio.com/pages/download) software. \
 So one of the first things I've noticed when starting a read/write is the software sends this byte packet\
 `50 52 4F 47 52 41 4D 42 46 47 4D 52 53 30 35 55`\
-In which the HT will go into programming mode indicated by a image of Computer/Keyboard.
+In which the HT will go into programming mode indicated by an image of Computer/Keyboard.
 
 The packet, when looking at it in ASCII is\
 `PROGRAMBFGMRS05U`

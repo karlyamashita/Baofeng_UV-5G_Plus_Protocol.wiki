@@ -20,10 +20,12 @@ I then set up [Docklight Serial program](https://docklight.de/) for dual monitor
 
 
 ## Monitoring data communication
-I am using the [UV-5G Plus](https://www.baofengradio.com/pages/download) software. \
+So I've dedicated a few hours after work to reverse engineer Baofeng's protocol.\
+I am using the [UV-5G Plus](https://www.baofengradio.com/pages/download) software to read/write to the HT.
+
 So one of the first things I've noticed when starting a read/write is the software sends this byte packet\
 `50 52 4F 47 52 41 4D 42 46 47 4D 52 53 30 35 55`\
-In which the HT will go into programming mode indicated by an image of Computer/Keyboard.
+In which the HT will go into programming mode indicated by an image of Computer/Keyboard on the display.
 
 The packet, when looking at it in ASCII is\
 `PROGRAMBFGMRS05U`
@@ -32,6 +34,8 @@ The HT will respond with\
 `06`
 
 A couple more commands exchanging and the HT will return a string indicating what part number it is. This is probably for the software to verify what kind of information it will expect from the HT when reading the Channels and Settings.
+
+So it took I think the 2nd or 3rd night to start seeing a pattern in the encryption. Here is what I've observed...
 
 ### The SEND Key packet
 This is the most important packet that is sent by the software. This is one of the data captures shown below. All the other bytes looks to be a don't care so they can be 0x00 without affecting the scrambled packet any further.\
@@ -58,16 +62,6 @@ The 2nd byte, **0x0C**, indicates the type of algorithm the Channel packet is fo
 **Note: **If this 2nd key byte is the same byte value no matter what position it is at, the ASCII string uses the same algorithm. Cool huh? We're on our way cracking this algorithm protocol! Wait until you see the algorithm, you're going to be like, WTF!?
 
 
-### The Algorithm
-So Baofeng is using the standard ASCII table values from 0x20-07F. For demonstration I am grouping them in 4 lines so they fit on the web page.\
-![image](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/338d50c8-f96f-4f82-afdf-04d0b9863d06)\
-What is interesting is that Baofeng is grouping the ASCII characters in groups of 4. More on that later.
-
-Currently the **2nd key byte** highest value is 0x13, which is 20 in decimal. So there are 20 possible algorithm patterns. Each algorithm has 3 sub algorithm patterns, so there are a total of 60 patterns.
-
-![Under Construction2](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/f36eda3e-af06-4393-abe7-9f18d700665f)
-
-
 ### The Channel Packet
 So this is the packet for writing the channels to the HT. Each packet consist of 2 channels. It is the exact same data when reading from the HT.\
 `57 00 00 40 0A 2D 25 14 0A 2D 25 14 00 00 00 00 00 00 00 37 FF FF FF FF 6A 7E 32 61 6E 7A 36 65 62 76 30 63 0A C8 25 14 0A C8 25 14 00 00 00 00 00 00 00 37 FF FF FF FF 6A 7E 32 61 6E 7A 36 65 62 76 30 63`\
@@ -79,16 +73,22 @@ So for `0A 2D 25 14` that is the Rx Frequency. The next 4 bytes is the Tx Freque
 
 Remember when I mentioned that every 4 bytes the hex value is the actual value? Where the 4th value is indexed depends on the **2nd key byte**. We'll reference this 4th value as **TRUE_BYTE**. So for this packet, the **TRUE_BYTE** starts with the hex number 0x25 at index 6. The next **TRUE_BYTE** is also 0x25 at index 10. Then 0x00, 0x00, 0xFF, 0x32 and so on. The **TRUE_BYTE** 0x25 when converted to BCD value "25", is the last part of Channel 1 GMRS frequency of 462.5625 MHz.
 
-So for testing I named Channel 1 and 2 as "012345678901". The HT can only show a maximum of 12 characters. In the packet above you can see 
+So for testing I named Channel 1 and 2 as "012345678901". The HT can only show a maximum of 12 characters. In the packet above you can see \
 `6A 7E 32 61 6E 7A 36 65 62 76 30 63`\
 which is the scrambled hex values of the channel name. So 0x6A is "0", 0x73 is "1" and 0x32 is the **TRUE_BYTE** which is "2". You can see 4 more bytes down the value is 0x36, which is the **TRUE_BYTE** of "6". Starting to see the pattern of the **TRUE_BYTE**?
 
 The four "0xFF" in front of this string is probably reserved memory to show up to 16 characters for maybe a screen that can show more characters? That is just an assumption. But for now we only get 12 characters max to show on the HT screen. 
 
-Ok so you're asking yourself, we know that the first "1" is 0x7E, but the 2nd "1" at the end of the string is 0x63. Shouldn't they match? HaHaHa! That's where the algorithm gets weird. So not only is there a **TRUE_BYTE** for every 4th byte, there is also what I'll call a **1st_BYTE**, **2nd_BYTE** and **3rd_BYTE** algorithm.\
+Ok so you're asking yourself, we know that the first "1" is 0x7E, but the 2nd "1" at the end of the string is 0x63. Shouldn't they match? HaHaHa! That's where the algorithm gets weird. So not only is there a **TRUE_BYTE** for every 4th byte, there is also what I'll call a **1st_BYTE**, **2nd_BYTE** and **3rd_BYTE** algorithm. The 2nd "1" at the end of the string which is 0x63, falls under the "1st_BYTE" algorithm.
+
+### The Algorithm
+So Baofeng is using the standard ASCII table values from 0x20-07F. For demonstration I am grouping them in 4 lines so they fit on the web page.\
+![image](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/338d50c8-f96f-4f82-afdf-04d0b9863d06)\
+What is interesting is that Baofeng is grouping the ASCII characters in groups of 4. More on that later.
+
+Currently the **2nd key byte** highest value is 0x13, which is 20 in decimal. So there are 20 possible algorithm patterns. Each algorithm has 3 sub algorithm patterns, so there are a total of 60 patterns.
+
+![Under Construction2](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/f36eda3e-af06-4393-abe7-9f18d700665f)
 
 
 
-
-
-### Documentation work in progress...

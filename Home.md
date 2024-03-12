@@ -38,6 +38,9 @@ The HT will respond with\
 
 A couple more commands exchanging and the HT will return a string indicating what part number it is. This is probably for the software to verify what kind of information it will expect from the HT when reading the Channels and Settings.
 
+This is a screenshot of some data capture in Docklight. The blue text is from the PC software and the red text is the HT replying back.\
+![Screenshot 2024-03-11 222919](https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/f40fdc61-72a9-4790-88ca-cd59d4dcadbd)
+
 So it took I think the 2nd or 3rd night to start seeing a pattern in the encryption. Here is what I've observed...
 
 ### The SEND Key packet
@@ -66,7 +69,7 @@ The 2nd byte, **0x0C**, indicates the type of algorithm the Channel packet is fo
 
 
 ### The Channel Packet
-So this is the packet for writing the channels to the HT. Each packet consist of 2 channels. It is the exact same data when reading from the HT.\
+So this is another packet example for writing the channels to the HT. Each packet consist of 2 channels. It is the exact same data when reading from the HT.\
 `57 00 00 40 0A 2D 25 14 0A 2D 25 14 00 00 00 00 00 00 00 37 FF FF FF FF 6A 7E 32 61 6E 7A 36 65 62 76 30 63 0A C8 25 14 0A C8 25 14 00 00 00 00 00 00 00 37 FF FF FF FF 6A 7E 32 61 6E 7A 36 65 62 76 30 63`\
 The **0x57** looks to be a command for **Writing** to memory. The next 2 bytes, **0x00 0x00**, is the address to write the rest of the packet to. This value will change depending which channel you're writing to.
 

@@ -23,6 +23,9 @@ I then set up [Docklight Serial program](https://docklight.de/) for dual monitor
 So I've dedicated a few hours after work to reverse engineer Baofeng's protocol.\
 I am using the [UV-5G Plus](https://www.baofengradio.com/pages/download) software to read/write to the HT.
 
+I'm writing to the first 2 channels with the name "012345678901" which is 12 characters, the max that you can write to this HT. Technically I could just write to only the 1st channel as that is the channel i use for reverse engineering the protocol.
+<img width="758" alt="GMRS_CPS" src="https://github.com/karlyamashita/Baofeng_UV-5G_Plus_Protocol/assets/344712/cef0502a-b37f-4646-ad5e-116ef7f91b36">
+
 So one of the first things I've noticed when starting a read/write is the software sends this byte packet\
 `50 52 4F 47 52 41 4D 42 46 47 4D 52 53 30 35 55`\
 In which the HT will go into programming mode indicated by an image of Computer/Keyboard on the display.
